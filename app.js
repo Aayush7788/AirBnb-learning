@@ -2,6 +2,7 @@ const express = require('express');
 const app = express();
 const mongoose = require("mongoose");
 const Listing = require('./model/listing.js');
+
 const path = require("path");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate"); 
@@ -21,6 +22,7 @@ app.use(express.static('public'));
 app.use(express.urlencoded({extended: true}));
 app.use(methodOverride("_method"));
 app.engine('ejs', ejsMate);
+
 
 app.get("/", (req, res)=>{
     res.send("this is home root");
@@ -74,7 +76,7 @@ app.delete("/listing/:id", async (req, res)=>{
     let deletedListing = await Listing.findByIdAndDelete(id);
     console.log(deletedListing);
     res.redirect("/listing");
-})
+})  
 app.listen(8080, ()=>{
     console.log("server is listings")
 })

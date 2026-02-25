@@ -16,7 +16,8 @@
     "ejs-mate": "^4.0.0",
     "express": "^5.2.1",
     "method-override": "^3.0.0",
-    "mongoose": "^9.1.5"
+    "mongoose": "^9.1.5",
+    "react": "^19.2.4"
   },
   "devDependencies": {
     "nodemon": "^3.1.11"
