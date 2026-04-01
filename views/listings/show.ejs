@@ -1,30 +1,26 @@
 <% layout("/layouts/boilerplate") %>
-<body>
-    <div class="row mt-3">
-        <div class="col-8 offset-3">    
-            <h3>
-                Listing Details:
-            </h3>
-        </div>
-        <div class="card col-6 offset-3 show-card" style="width: 40rem;">
-            <img src="<%= listing.image.url%>" class="card-img-top show-img" alt="listing_image">
-            <div class="card-body">
-                <p class="card-text">
-                    <b><%= listing.title %></b>
-                    <%= listing.description %> <br>
-                     &#8377; <%= listing.price.toLocaleString("en-IN") %> <br>
-                     <%= listing.location %> <br>
-                     <%= listing.country %> 
-                </p>
-            </div>
-        </div>
+<div class="row mt-4 mb-5">
+    <div class="col-8 offset-2">
+        <h3 class="mb-4"><%= listing.title %></h3>
     </div>
-    <div class="btns mb-4">
-        <a href="/listing/<%= listing._id %>/edit" class="btn btn-dark col-1 offset-3 add-btn">Edit</a>
-        <br>
-        <form method="POST" action="/listing/<%= listing._id %>?_method=DELETE">
-            <button class="btn btn-dark offset-5">Delete</button>
-        </form>
+    <div class="card col-8 offset-2 show-card p-0 border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <img src="<%=listing.image.url%>" class="card-img-top show-img" alt="listing_image" style="height: 400px; object-fit: cover;">
+        <div class="card-body p-4 bg-light">
+            <h5 class="card-title fw-bold">Hosted by Wanderlust</h5>
+            <p class="card-text text-muted mb-4"><%= listing.description %></p>
+            <div class="d-flex align-items-center mb-3">
+                <i class="fa-solid fa-indian-rupee-sign fs-5 me-2 text-danger"></i>
+                <span class="fs-5 fw-semibold"><%= listing.price.toLocaleString("en-IN") %> <span class="text-muted fw-normal fs-6">/ night</span></span>
+            </div>
+            <p class="card-text mb-1"><i class="fa-solid fa-location-dot me-2 text-secondary"></i> <%= listing.location %></p>
+            <p class="card-text"><i class="fa-solid fa-globe me-2 text-secondary"></i> <%= listing.country %></p>
+        </div>
     </div>
     
-</body>
+    <div class="col-8 offset-2 my-2 d-flex gap-3">
+        <a href="/listing/<%= listing._id %>/edit" class="btn btn-outline-dark btn-lg px-5 rounded-pill add-btn-outline">Edit</a>
+        <form method="POST" action="/listing/<%= listing._id %>?_method=DELETE" class="m-0">
+            <button class="btn btn-danger btn-lg px-5 rounded-pill add-btn">Delete</button>
+        </form>
+    </div>
+</div>

@@ -6,15 +6,15 @@ let listingSchema = new Schema({
         type: String,
         required: true,
     },
-    discription:{
+    description: {
         type: String,
     },
-    image:{
+    image: {
         filename: String,
-        url: String, 
+        url: String,
     },
-    price: Number, 
-    location: String, 
+    price: Number,
+    location: String,
     country: String
 });
 
